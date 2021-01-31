@@ -1,6 +1,4 @@
-# Welcome to the awesome-rush-b wiki!
-
-## Backend DevLog
+# Backend DevLog
 
 ## 1/22/2021 - Zixiao
 
