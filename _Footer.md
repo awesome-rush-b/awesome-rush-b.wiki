@@ -1,1 +1,1 @@
-@JonahLuo @Brickea @MarkRushB
+Authors: [@JonahLuo](https://github.com/JonahLuo) [@Brickea](https://github.com/Brickea) [@MarkRushB](https://github.com/MarkRushB)
