@@ -6,12 +6,12 @@
    * Add ```config```, ```util```
      * ```config``` is used for ```@Configuration``` class
      * ```util``` is used for common tool class like jwt.
-2. test related modification
+2. test-related modification
     * Add ```SubscriberControllerTest```
-3. dependency related modeification
-    * Add ```junit``` dependency
+3. dependency related modifications
+    * Add ```JUnit``` dependency
 4. **BUG**
-    * ```mapper``` All insert methods need to be change. **Because the value of PK cannot be retrieved**
+    * ```mapper``` All insert methods need to be changed. **Because the value of PK cannot be retrieved**
     Take ```UserMapper``` as an example:
         ```java
         // Bug code
@@ -33,3 +33,18 @@
 1. Implemented test classes for DAO classes, and user service
 2. Minor change has been made for Dao impl and tag Mapper.
 3. All test succeed for DAO classes and Service classes 
+
+## 1/30/2021 - Brickea
+
+1. package related modification
+
+
+## 2/3/2021 - Brickea
+
+1. Fix 
+
+# Frontend DevLog
+
+## 2/3/2021 - Brickea
+
+1. Fix ```serve -s build -l 80``` cannot start the right folder -  cicd problem.
