@@ -1,3 +1,12 @@
+- [Backend DevLog](#backend-devlog)
+  - [1/22/2021 - Brickea](#1222021---brickea)
+  - [1/26/2021 - jonah](#1262021---jonah)
+  - [1/30/2021 - Brickea](#1302021---brickea)
+  - [2/3/2021 - Brickea](#232021---brickea)
+  - [2/6/2021 - Brickea](#262021---brickea)
+- [Frontend DevLog](#frontend-devlog)
+  - [2/3/2021 - Brickea](#232021---brickea-1)
+
 # Backend DevLog
 
 ## 1/22/2021 - Brickea
@@ -96,6 +105,16 @@
         }
 
         ```
+## 2/6/2021 - Brickea
+
+1. Package related modification
+   * Add ```swagger``` in ```config```: used for swagger configuration 
+2. Swagger Modification
+   * Add ```swagger.properties``` for swagger configuration
+   * Add ```SwaggerInfo``` class for auto wiring ```swagger.properties```
+   * Modify the ```@Api(tags={""})```, add number prefix to sort the api documentation.
+3. Controller related modification
+   * Add ```ResponseResult``` to encapsulate the response.
 
 # Frontend DevLog
 
