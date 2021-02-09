@@ -4,6 +4,8 @@
   - [1/30/2021 - Brickea](#1302021---brickea)
   - [2/3/2021 - Brickea](#232021---brickea)
   - [2/6/2021 - Brickea](#262021---brickea)
+  - [2/7/2021 - Brickea](#272021---brickea)
+  - [2/8/2021 - Brickea](#282021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
 
@@ -115,6 +117,51 @@
    * Modify the ```@Api(tags={""})```, add number prefix to sort the api documentation.
 3. Controller related modification
    * Add ```ResponseResult``` to encapsulate the response.
+
+## 2/7/2021 - Brickea
+
+1. Swagger related
+   * Add global response message for 401 404 403
+   * Add ```application/json``` description to api produce
+   * Add ```AuthController``` detail response documentation
+2. Exception related
+   * Use ```ResponseResult``` as response model, deprecated the ```ExceptionResponse```
+3. Controller related
+   * Auth controller:
+     * Modifiy ```/api/login``` ```/api/register``` for detail response
+4. Validation related
+   * Add validation to ```User```,```JwtRequest```
+
+## 2/8/2021 - Brickea
+
+1. Controller related
+   * User controller:
+     * Deprecated ```api/user/{id}``` Get the User by User Id
+     * Modify update user api ```api/user/{id}``` to ```api/user```. Deprecated the path variable ```id```.
+   * Blog controller:
+     * Delete ```api/blogs``` for mutilply request parameters. Replace it with three different api ```api/blogs``` ```api/blogs/{authorName}``` ```api/blogs/{tagName}```
+     * Modify ```api/blog/{title}``` to fuzzy search.
+2. Service related
+   * Blog related:
+     * Modify return type of ```findByTitle``` to ```List<Blog>```
+3. Dao related
+   * Blog related:
+     * Modify return type of ```findByTitle``` to ```List<Blog>```
+     * Modify ```save``` and disable the manual primary key backfill
+         ```java
+         // blog.setBlogId(this.findByTitle(blog.getTitle()).getBlogId());
+         ```
+4. Mapper related
+   * Blog related:
+     * Modify logic of ```findByTitle``` to fuzzy search ```select * from blog where title like %#{title}%```
+     * Modify logic of ```save``` to *Primary key backfill* 
+         ```java
+         @SelectKey(statement = "SELECT UUID()", keyProperty = "blogId", before = true, resultType = String.class)
+         @Insert("insert into blog (blogId, title, content, status, authorId) value" +
+               "(#{blogId}, #{title}, #{content}, #{status}, #{authorId})")
+         ```
+5. Exception related
+   * Add ```UserNotFoundException```, ```UserAlreadyExistException```, ```BlogNotFoundException```, ```TagNotFoundException```custimized exceptions.
 
 # Frontend DevLog
 
