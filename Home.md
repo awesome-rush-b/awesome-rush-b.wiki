@@ -8,6 +8,8 @@
   - [2/8/2021 - Brickea](#282021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
+- [Infrastructure Related](#infrastructure-related)
+  - [2/9/2021 - Brickea](#292021---brickea)
 
 # Backend DevLog
 
@@ -179,3 +181,11 @@
         echo "Start frontendCode "
         sudo nohup serve -s /home/ubuntu/frontendCode/build -l 80 >/dev/null 2>&1 &
         ```
+
+# Infrastructure Related
+
+## 2/9/2021 - Brickea
+
+1. Domain Related:
+   * Register ```awesomerushb.com``` domain
+   * Link it to the frontend and backend server
