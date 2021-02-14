@@ -6,6 +6,7 @@
   - [2/6/2021 - Brickea](#262021---brickea)
   - [2/7/2021 - Brickea](#272021---brickea)
   - [2/8/2021 - Brickea](#282021---brickea)
+  - [2/14/2021 - Brickea](#2142021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
 - [Infrastructure Related](#infrastructure-related)
@@ -164,6 +165,21 @@
          ```
 5. Exception related
    * Add ```UserNotFoundException```, ```UserAlreadyExistException```, ```BlogNotFoundException```, ```TagNotFoundException```custimized exceptions.
+
+## 2/14/2021 - Brickea
+
+1. **BUGS**
+   * (fixed) Fuzzy search cannot return the right result
+```java
+// Bug code
+// This will result the "select * from blog where title like %'title'%;"
+@Select("select * from blog where title like %#{title}%")
+List<Blog> findByTitle(String title);
+
+// Correct code
+@Select("select * from blog where title like CONCAT('%',#{title},'%')")
+List<Blog> findByTitle(String title);
+```
 
 # Frontend DevLog
 
