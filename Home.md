@@ -9,6 +9,7 @@
   - [2/14/2021 - Brickea](#2142021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
+  - [3/9/2021 - Brickea](#392021---brickea)
 - [Infrastructure Related](#infrastructure-related)
   - [2/9/2021 - Brickea](#292021---brickea)
 
@@ -197,6 +198,11 @@ List<Blog> findByTitle(String title);
         echo "Start frontendCode "
         sudo nohup serve -s /home/ubuntu/frontendCode/build -l 80 >/dev/null 2>&1 &
         ```
+
+## 3/9/2021 - Brickea
+
+1. API Related:
+   * Change ```/api/blogs```,```api/blog/title/**``` into permitAll, which means there is no need for JWT token for using these two api.
 
 # Infrastructure Related
 
