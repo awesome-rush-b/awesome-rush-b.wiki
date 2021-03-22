@@ -2,6 +2,7 @@
   - [1/22/2021 - Brickea](#1222021---brickea)
   - [1/26/2021 - jonah](#1262021---jonah)
   - [1/30/2021 - Brickea](#1302021---brickea)
+    - [2/1/2021 - jonah](#212021---jonah)
   - [2/3/2021 - Brickea](#232021---brickea)
   - [2/6/2021 - Brickea](#262021---brickea)
   - [2/7/2021 - Brickea](#272021---brickea)
@@ -43,7 +44,7 @@
                 "(#{userId}, #{username}, #{password}, #{email})")
         void save(User user);
         ```
-      
+     
 ## 1/26/2021 - jonah
 
 1. Implemented test classes for DAO classes, and user service
@@ -58,6 +59,9 @@
    * Add ```exceptionHanlder```: is used for configuring the ```CustomizedResponseEntityExceptionHandler```extends from ```ResponseEntityExceptionHandler```. This will help handle the controller exceptions and do the right exception response. 
    * Add ```security``` in ```config```: is used for configuring springboot security.
 
+
+### 2/1/2021 - jonah
+1. added 404 handler in controller for the resource not found
 
 ## 2/3/2021 - Brickea
 
