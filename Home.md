@@ -7,9 +7,11 @@
   - [2/7/2021 - Brickea](#272021---brickea)
   - [2/8/2021 - Brickea](#282021---brickea)
   - [2/14/2021 - Brickea](#2142021---brickea)
+  - [3/21/2021 - Brickea](#3212021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
   - [3/9/2021 - Brickea](#392021---brickea)
+  - [3/21/2021 - mark](#3212021---mark)
 - [Infrastructure Related](#infrastructure-related)
   - [2/9/2021 - Brickea](#292021---brickea)
 
@@ -171,16 +173,47 @@
 
 1. **BUGS**
    * (fixed) Fuzzy search cannot return the right result
-```java
-// Bug code
-// This will result the "select * from blog where title like %'title'%;"
-@Select("select * from blog where title like %#{title}%")
-List<Blog> findByTitle(String title);
+   ```java
+   // Bug code
+   // This will result the "select * from blog where title like %'title'%;"
+   @Select("select * from blog where title like %#{title}%")
+   List<Blog> findByTitle(String title);
 
-// Correct code
-@Select("select * from blog where title like CONCAT('%',#{title},'%')")
-List<Blog> findByTitle(String title);
-```
+   // Correct code
+   @Select("select * from blog where title like CONCAT('%',#{title},'%')")
+   List<Blog> findByTitle(String title);
+   ```
+
+## 3/21/2021 - Brickea
+
+1. **BUGS** 
+   * (fixed) Get all blogs null pointer error:
+   ```java
+   // BlogDaoImpl
+   // error position
+   @Override
+   public List<Blog> list() {
+      List<Blog> blogList = blogMapper.list();
+      for(Blog blog : blogList){
+         Set<String> tags = blogTagMapper.listByBlogId(blog.getBlogId());
+         Set<Tag> tagSet = blog.getHashTag();
+         for(String tagId : tags){
+               tagSet.add(tagMapper.findById(tagId)); // tagSet is null!
+         }
+         blog.setHashTag(tagSet);
+      }
+      return blogList;
+   }
+   ```
+
+   ```java
+   // BlogDao
+   // Bug code
+   private Set<Tag> hashTag;
+   // Correct code
+   
+   private Set<Tag> hashTag = new HashSet<>();
+   ```
 
 # Frontend DevLog
 
@@ -203,6 +236,11 @@ List<Blog> findByTitle(String title);
 
 1. API Related:
    * Change ```/api/blogs```,```api/blog/title/**``` into permitAll, which means there is no need for JWT token for using these two api.
+
+## 3/21/2021 - mark
+1. Refactored UI
+2. Integrated 3rd party components & updated new API without jwt token
+3. developed Main Page & add hash tag search part
 
 # Infrastructure Related
 
