@@ -224,6 +224,7 @@
 
 1. **New API** Implenment the views counting for each blog
    * Method name is ```blogViewsPlusOne```
+2. **Database** add ```views``` column for ```blog``` table for views counting
 
 # Frontend DevLog
 
