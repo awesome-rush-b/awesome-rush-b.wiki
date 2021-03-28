@@ -9,6 +9,7 @@
   - [2/8/2021 - Brickea](#282021---brickea)
   - [2/14/2021 - Brickea](#2142021---brickea)
   - [3/21/2021 - Brickea](#3212021---brickea)
+- [3/28/2021 - Brickea](#3282021---brickea)
 - [Frontend DevLog](#frontend-devlog)
   - [2/3/2021 - Brickea](#232021---brickea-1)
   - [3/9/2021 - Brickea](#392021---brickea)
@@ -218,6 +219,11 @@
    
    private Set<Tag> hashTag = new HashSet<>();
    ```
+
+# 3/28/2021 - Brickea
+
+1. **New API** Implenment the views counting for each blog
+   * Method name is ```blogViewsPlusOne```
 
 # Frontend DevLog
 
