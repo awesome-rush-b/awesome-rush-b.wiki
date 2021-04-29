@@ -14,6 +14,8 @@
   - [2/3/2021 - Brickea](#232021---brickea-1)
   - [3/9/2021 - Brickea](#392021---brickea)
   - [3/21/2021 - mark](#3212021---mark)
+  - [4/27/2021 - Brickea](#4272021---brickea)
+  - [4/28/2021 - Brickea](#4282021---brickea)
 - [Infrastructure Related](#infrastructure-related)
   - [2/9/2021 - Brickea](#292021---brickea)
 
@@ -252,6 +254,15 @@
 1. Refactored UI
 2. Integrated 3rd party components & updated new API without jwt token
 3. developed Main Page & add hash tag search part
+
+## 4/27/2021 - Brickea
+
+1. Add footer component
+2. Modify the header to a better format
+
+## 4/28/2021 - Brickea
+
+1. Add FirstEntryAnimation to the MainPage
 
 # Infrastructure Related
 
